@@ -23,7 +23,7 @@
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
 
-  <ItemGroup Condition="'$(IsTestProject)' != 'true' AND !$([System.String]::new('$(MSBuildProjectDirectory)').Contains('playground'))">
+  <ItemGroup Condition="'$(IsTestProject)' != 'true' AND '$(MSBuildProjectName)' != 'MVFC.Pack.Smoke.Tests' AND !$([System.String]::new('$(MSBuildProjectDirectory)').Contains('playground'))">
     <PackageReference Include="MinVer" PrivateAssets="All" />
   </ItemGroup>
 

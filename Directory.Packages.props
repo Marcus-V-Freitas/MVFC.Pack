@@ -1,19 +1,21 @@
 <Project>
   <PropertyGroup>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>    
-    <Net11Version>11.0.0</Net11Version>
-    <Net10Version>[10.0.14]</Net10Version>
-    <Net9Version>[9.0.2]</Net9Version>
-    <NewOpenTelemetry>1.21.0</NewOpenTelemetry>
-    <OldOpenTelemetry>[1.20.1]</OldOpenTelemetry>
+    <Net11Version>11.0.1</Net11Version>
+    <Net10Version>10.0.16</Net10Version>
+    <Net9Version>9.0.23</Net9Version>
+    <NewOpenTelemetry>1.22.0</NewOpenTelemetry>
+    <OldOpenTelemetry>1.20.1</OldOpenTelemetry>
   </PropertyGroup>
   <ItemGroup Label="Build">
     <PackageVersion Include="MinVer" Version="8.0.0" />
   </ItemGroup>
   <ItemGroup Label="API">
-    <PackageVersion Include="Serilog.AspNetCore" Version="10.0.0" />
-    <PackageVersion Include="Serilog.Sinks.File" Version="7.0.0" />
-    <PackageVersion Include="Serilog.Sinks.Console" Version="6.1.1" />
+    <PackageVersion Include="Serilog.AspNetCore" Version="11.0.1" Condition="'$(TargetFramework)' != 'net9.0'" />
+    <PackageVersion Include="Serilog.AspNetCore" Version="10.0.0" Condition="'$(TargetFramework)' == 'net9.0'" />
+    <PackageVersion Include="Serilog.Sinks.File" Version="8.0.0" />
+    <PackageVersion Include="Serilog.Sinks.Console" Version="6.1.2" />
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="$(Net11Version)" Condition="'$(TargetFramework)' == 'net11.0'" />
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="$(Net10Version)" Condition="'$(TargetFramework)' == 'net10.0'" />
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="$(Net9Version)" Condition="'$(TargetFramework)' == 'net9.0'" />
@@ -22,13 +24,17 @@
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="$(Net9Version)" Condition="'$(TargetFramework)' == 'net9.0'" />
     <PackageVersion Include="Asp.Versioning.Http" Version="10.2.3" />
     <PackageVersion Include="AspNetCore.Scalar" Version="1.2.0" />
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="$(Net11Version)" Condition="'$(TargetFramework)' == 'net11.0'" />
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="$(Net10Version)" Condition="'$(TargetFramework)' != 'net11.0'" />
+    <PackageVersion Include="System.Text.Json" Version="$(Net11Version)" Condition="'$(TargetFramework)' != 'net9.0'" />
+    <PackageVersion Include="System.Text.Json" Version="$(Net10Version)" Condition="'$(TargetFramework)' == 'net9.0'" />
     <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="$(Net11Version)" Condition="'$(TargetFramework)' == 'net11.0'" />
     <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="$(Net10Version)" Condition="'$(TargetFramework)' == 'net10.0'" />
     <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="$(Net9Version)" Condition="'$(TargetFramework)' == 'net9.0'" />
     <PackageVersion Include="AspNetCore.HealthChecks.UI.Client" Version="9.0.0" />
   </ItemGroup>
   <ItemGroup Label="Cache">
-    <PackageVersion Include="StackExchange.Redis" Version="3.4.35" />
+    <PackageVersion Include="StackExchange.Redis" Version="3.6.0" />
     <PackageVersion Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="$(Net11Version)" Condition="'$(TargetFramework)' == 'net11.0'" />
     <PackageVersion Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="$(Net10Version)" Condition="'$(TargetFramework)' == 'net10.0'" />
     <PackageVersion Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="$(Net9Version)" Condition="'$(TargetFramework)' == 'net9.0'" />
@@ -36,10 +42,10 @@
     <PackageVersion Include="Microsoft.Extensions.Caching.Hybrid" Version="[10.11.0]" Condition="'$(TargetFramework)' != 'net11.0'" />
   </ItemGroup>
   <ItemGroup Label="Testing">
-    <PackageVersion Include="xunit.v3" Version="4.0.3" />
-    <PackageVersion Include="xunit.v3.extensibility.core" Version="4.0.3" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="xunit.v3.extensibility.core" Version="4.0.4" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="FluentAssertions" Version="[7.0.0]" />
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="$(Net11Version)" Condition="'$(TargetFramework)' == 'net11.0'" />
@@ -47,13 +53,13 @@
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="$(Net9Version)" Condition="'$(TargetFramework)' == 'net9.0'" />
     <PackageVersion Include="Bogus" Version="35.6.5" />
     <PackageVersion Include="AutoBogus" Version="2.13.1" />
-    <PackageVersion Include="Testcontainers" Version="4.16.0" />
+    <PackageVersion Include="Testcontainers" Version="4.17.0" />
   </ItemGroup>
   <ItemGroup Label="Analyzers">
-    <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.100" />
-    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.36.0.15337" />
-    <PackageVersion Include="Roslynator.Analyzers" Version="5.0.1" />
-    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.341" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.101" />
+    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
+    <PackageVersion Include="Roslynator.Analyzers" Version="5.1.0" />
+    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.362" />
   </ItemGroup>
   <ItemGroup Label="Observability">
     <PackageVersion Include="Microsoft.Extensions.ServiceDiscovery" Version="$(Net11Version)" Condition="'$(TargetFramework)' == 'net11.0'" />
@@ -76,9 +82,9 @@
     <PackageVersion Include="FluentResults" Version="4.0.0" />
   </ItemGroup>
   <ItemGroup Label="HttpClient">
-    <PackageVersion Include="Refit" Version="16.4.0" Condition="'$(TargetFramework)' != 'net9.0'" />
+    <PackageVersion Include="Refit" Version="18.2.1" Condition="'$(TargetFramework)' != 'net9.0'" />
     <PackageVersion Include="Refit" Version="[8.0.0]" Condition="'$(TargetFramework)' == 'net9.0'" />
-    <PackageVersion Include="Refit.HttpClientFactory" Version="16.4.0" Condition="'$(TargetFramework)' != 'net9.0'" />
+    <PackageVersion Include="Refit.HttpClientFactory" Version="18.2.1" Condition="'$(TargetFramework)' != 'net9.0'" />
     <PackageVersion Include="Refit.HttpClientFactory" Version="[8.0.0]" Condition="'$(TargetFramework)' == 'net9.0'" />
     <PackageVersion Include="Microsoft.Extensions.Http" Version="$(Net11Version)" Condition="'$(TargetFramework)' == 'net11.0'" />
     <PackageVersion Include="Microsoft.Extensions.Http" Version="$(Net10Version)" Condition="'$(TargetFramework)' == 'net10.0'" />

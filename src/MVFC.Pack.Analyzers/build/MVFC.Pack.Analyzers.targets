@@ -1,7 +1,7 @@
 ﻿<Project>
   <Target Name="CopyEditorConfigToSolutionRoot"
           BeforeTargets="Build"
-          Condition="!Exists('$(SolutionDir).editorconfig')">
+          Condition="'$(SolutionDir)' != '' and '$(SolutionDir)' != '*Undefined*' and !Exists('$(SolutionDir).editorconfig')">
 
     <Copy SourceFiles="$(MSBuildThisFileDirectory).editorconfig"
           DestinationFolder="$(SolutionDir)"
@@ -14,7 +14,7 @@
 
   <Target Name="SkipEditorConfigCopy"
           BeforeTargets="Build"
-          Condition="Exists('$(SolutionDir).editorconfig')">
+          Condition="'$(SolutionDir)' != '' and '$(SolutionDir)' != '*Undefined*' and Exists('$(SolutionDir).editorconfig')">
 
     <Message Text="[MVFC] .editorconfig já existe na raiz — nenhuma alteração feita."
              Importance="normal" />
